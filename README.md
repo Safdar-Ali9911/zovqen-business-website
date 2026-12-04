@@ -7,9 +7,9 @@ A responsive business website built using HTML, CSS, and JavaScript for a fictio
 - Responsive website design
 - Navigation menu
 - JavaScript mobile menu
-- Services section with six services
+- Six detailed services, each with a request-information button
 - About section
-- Customer inquiry form with basic validation
+- Inquiry form with service selection, JavaScript validation, and an on-page confirmation
 - Testimonials section with three sample reviews
 - Responsive layout for desktop, tablet, and mobile
 - Modern dark-themed UI
@@ -20,6 +20,8 @@ A responsive business website built using HTML, CSS, and JavaScript for a fictio
 - CSS3
 - JavaScript
 - Font Awesome
+
+The inquiry form currently validates and confirms submissions in the browser; it does not send inquiries to a server or email inbox.
 
 ## Project Structure
 

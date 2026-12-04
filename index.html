@@ -14,14 +14,14 @@
         <nav class="navbar">
             <a href="#" class="logo">ZOVQEN</a>
 
-            <ul class="nav-links">
+            <ul class="nav-links" id="primary-navigation">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
 
-            <button class="menu-btn" id="menu-btn">☰</button>
+            <button class="menu-btn" id="menu-btn" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false">☰</button>
         </nav>
     </header>
 
@@ -72,49 +72,69 @@
 </section>
 
     <!-- Services Section -->
+
 <section id="services" class="services">
     <h2>Our Services</h2>
 
     <div class="service-container">
 
-    <div class="service-card">
-        <i class="fa-solid fa-code service-icon"></i>
-        <h3>Web Development</h3>
-        <p>Modern, responsive and functional websites built for businesses.</p>
-    </div>
+        <div class="service-card">
+            <i class="fa-solid fa-code service-icon"></i>
+            <h3>Web Development</h3>
+            <p>We build responsive business websites, landing pages, and custom web features tailored to your goals. Every project focuses on clear navigation, reliable performance, and a consistent experience across screen sizes.</p>
+            <button type="button" class="btn service-btn" data-service="Web Development">
+                Request Information
+            </button>
+        </div>
 
-    <div class="service-card">
-        <i class="fa-solid fa-pen-ruler service-icon"></i>
-        <h3>UI/UX Design</h3>
-        <p>Simple, attractive and user-friendly interface designs.</p>
-    </div>
+        <div class="service-card">
+            <i class="fa-solid fa-pen-ruler service-icon"></i>
+            <h3>UI/UX Design</h3>
+            <p>We plan page layouts, user journeys, and interface elements to make your website easy to understand and use. Design work can include wireframes, visual styling, and reusable components that keep the experience consistent.</p>
+            <button type="button" class="btn service-btn" data-service="UI/UX Design">
+                Request Information
+            </button>
+        </div>
 
-    <div class="service-card">
-        <i class="fa-solid fa-cart-shopping service-icon"></i>
-        <h3>E-Commerce Solutions</h3>
-        <p>Online stores that help businesses showcase and sell their products.</p>
-    </div>
+        <div class="service-card">
+            <i class="fa-solid fa-cart-shopping service-icon"></i>
+            <h3>E-Commerce Solutions</h3>
+            <p>We create online stores with organized product listings, clear categories, and shopping flows that are easy to follow. Store layouts are designed for mobile and desktop so customers can browse and reach checkout comfortably.</p>
+            <button type="button" class="btn service-btn" data-service="E-Commerce Solutions">
+                Request Information
+            </button>
+        </div>
 
-    <div class="service-card">
-        <i class="fa-solid fa-mobile-screen service-icon"></i>
-        <h3>Mobile-Friendly Design</h3>
-        <p>Websites that work smoothly across phones, tablets and desktops.</p>
-    </div>
+        <div class="service-card">
+            <i class="fa-solid fa-mobile-screen service-icon"></i>
+            <h3>Mobile-Friendly Design</h3>
+            <p>We adapt page layouts, images, navigation, and controls for phones, tablets, laptops, and desktop screens. This helps keep content readable and actions easy to use without horizontal scrolling.</p>
+            <button type="button" class="btn service-btn" data-service="Mobile-Friendly Design">
+                Request Information
+            </button>
+        </div>
 
-    <div class="service-card">
-        <i class="fa-solid fa-magnifying-glass service-icon"></i>
-        <h3>SEO Optimization</h3>
-        <p>Improve website structure and visibility in search engines.</p>
-    </div>
+        <div class="service-card">
+            <i class="fa-solid fa-magnifying-glass service-icon"></i>
+            <h3>SEO Optimization</h3>
+            <p>We improve page structure, headings, metadata, and content organization so search engines can better understand your pages. We also review basic on-page SEO practices while keeping the content useful for visitors.</p>
+            <button type="button" class="btn service-btn" data-service="SEO Optimization">
+                Request Information
+            </button>
+        </div>
 
-    <div class="service-card">
-        <i class="fa-solid fa-screwdriver-wrench service-icon"></i>
-        <h3>Website Maintenance</h3>
-        <p>Updates, fixes and improvements to keep websites running smoothly.</p>
-    </div>
+        <div class="service-card">
+            <i class="fa-solid fa-screwdriver-wrench service-icon"></i>
+            <h3>Website Maintenance</h3>
+            <p>We help keep your website current by updating content, refining existing features, and addressing common display or usability issues. Maintenance can also include routine checks across screen sizes to keep the experience consistent.</p>
+            <button type="button" class="btn service-btn" data-service="Website Maintenance">
+                Request Information
+            </button>
+        </div>
 
-</div>
+    </div>
 </section>
+
 <!-- Testimonials Section -->
 <section id="testimonials" class="testimonials">
     <span class="section-label">TESTIMONIALS</span>
@@ -158,17 +178,17 @@
         </p>
 
         <!-- Inquiry Form -->
-        <form id="contact-form" class="contact-form">
+        <form id="contact-form" class="contact-form" novalidate>
 
             <div class="form-group">
                 <label for="name">Full Name</label>
-                <input type="text" id="name" name="name"
+                <input type="text" id="name" name="name" autocomplete="name"
                        placeholder="Enter your full name" required>
             </div>
 
             <div class="form-group">
                 <label for="email">Email Address</label>
-                <input type="email" id="email" name="email"
+                <input type="email" id="email" name="email" autocomplete="email"
                        placeholder="Enter your email" required>
             </div>
 
@@ -193,10 +213,15 @@
                           rows="5" required></textarea>
             </div>
 
+            <p id="form-error" class="form-error" role="alert" hidden></p>
             <button type="submit" class="btn">Send Inquiry</button>
 
         </form>
 
+        <p id="form-success" class="form-success" role="status" aria-live="polite" hidden>
+            Thank you for contacting ZOVQEN! Your inquiry has been received successfully.
+            We will get back to you soon.
+        </p>
     </div>
 
 </section>
@@ -237,8 +262,7 @@
     </div>
 
 </footer>
+
 <script src="script.js"></script>
-</body>
-</html>
 </body>
 </html>

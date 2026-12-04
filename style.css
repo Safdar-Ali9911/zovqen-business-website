@@ -67,10 +67,6 @@ header {
 }
 
 /* Hover effect */
-.nav-links a:hover::after {
-    width: 100%;
-}
-
 /* Active section effect */
 .nav-links a.active::after {
     width: 100%;
@@ -79,6 +75,7 @@ header {
 .nav-links a:hover::after {
     width: 100%;
 }
+
 .menu-btn {
     display: none;
     background: none;
@@ -146,19 +143,32 @@ header {
     flex-wrap: wrap;
 }
 
+
+/* ===== Common Button Styling ===== */
 .btn {
     display: inline-block;
     background-color: #2563eb;
-    color: white;
+    color: #ffffff;
     padding: 14px 28px;
+    border: none;
     border-radius: 8px;
+    font-size: 16px;
     font-weight: bold;
-    transition: 0.3s;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
 .btn:hover {
     background-color: #60a5fa;
     transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
+}
+
+.btn:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 3px;
 }
 
 .btn-outline {
@@ -224,17 +234,24 @@ header {
     gap: 25px;
 }
 
+
+/* ===== Service Cards ===== */
 .service-card {
-    padding: 35px 25px;
-    background-color: #1e293b;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 35px 30px;
+    background-color: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s ease;
 }
 
 .service-card:hover {
     transform: translateY(-8px);
     border-color: #60a5fa;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
 .service-card h3 {
@@ -245,21 +262,11 @@ header {
 
 .service-card p {
     color: #cbd5e1;
+    flex-grow: 1;
 }
 
-.service-card:hover {
-    transform: translateY(-8px);
-    border-color: #60a5fa;
-}
-
-.service-card h3 {
-    font-size: 22px;
-    margin-bottom: 15px;
-    color: #60a5fa;
-}
-
-.service-card p {
-    color: #cbd5e1;
+.service-card .btn {
+    margin-top: 20px;
 }
 
 /* ===== Contact Section ===== */
@@ -603,6 +610,24 @@ header {
     resize: vertical;
 }
 
+.form-error {
+    color: #fecaca;
+    margin: 0 0 16px;
+    font-size: 15px;
+}
+
+.form-success {
+    background-color: #064e3b;
+    color: #d1fae5;
+    border: 1px solid #10b981;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 10px;
+    text-align: center;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
 /* =========================================
    TESTIMONIALS SECTION
 ========================================= */
@@ -624,19 +649,23 @@ header {
     gap: 30px;
 }
 
+
+/* ===== Testimonial Cards ===== */
 .testimonial-card {
-    background: #0f172a;
-    border: 1px solid #1e293b;
     padding: 35px 30px;
+    background-color: #0f172a;
+    border: 1px solid #1e293b;
     border-radius: 15px;
     text-align: left;
     transition: 0.3s ease;
 }
 
 .testimonial-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
     border-color: #60a5fa;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
+
 
 .testimonial-card p {
     color: #cbd5e1;
