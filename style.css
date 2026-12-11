@@ -66,8 +66,6 @@ header {
     transition: width 0.3s ease;
 }
 
-/* Hover effect */
-/* Active section effect */
 .nav-links a.active::after {
     width: 100%;
 }
@@ -459,7 +457,6 @@ header {
         grid-template-columns: 1fr;
     }
 
-
     /* About, Services & Contact */
 
     .about,
@@ -529,8 +526,7 @@ header {
         font-size: 17px;
     }
 
-    .hero-description,
-    .home-content > p:not(.tagline) {
+    .hero-description {
         font-size: 16px;
     }
 
@@ -539,7 +535,8 @@ header {
 
     .about h2,
     .contact h2,
-    .services h2 {
+    .services h2,
+    .inquiry-management h2 {
         font-size: 28px;
     }
 
@@ -793,11 +790,7 @@ header {
     font-size: 14px;
 }
 
-
-/* Responsive Testimonials */
-
 @media (max-width: 768px) {
-
     .testimonial-container {
         grid-template-columns: 1fr;
     }
@@ -805,5 +798,4 @@ header {
     .testimonials h2 {
         font-size: 2rem;
     }
-
 }

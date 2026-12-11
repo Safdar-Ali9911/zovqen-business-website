@@ -1,8 +1,4 @@
 
-// ==========================================
-// 1. MOBILE NAVIGATION
-// ==========================================
-
 const menuButton = document.getElementById("menu-btn");
 const navLinks = document.getElementById("primary-navigation");
 
@@ -20,10 +16,6 @@ if (menuButton && navLinks) {
     });
 }
 
-
-// ==========================================
-// 2. ACTIVE NAVIGATION
-// ==========================================
 
 const sections = document.querySelectorAll("section[id]");
 const navItems = document.querySelectorAll(".nav-links a");
@@ -57,10 +49,6 @@ window.addEventListener("scroll", updateActiveNavigation, {
 updateActiveNavigation();
 
 
-// ==========================================
-// 3. INQUIRY FORM ELEMENTS
-// ==========================================
-
 const contactForm = document.getElementById("contact-form");
 const formError = document.getElementById("form-error");
 const successMessage = document.getElementById("form-success");
@@ -77,10 +65,6 @@ const storageError = document.getElementById("storage-error");
 
 let successTimeout;
 
-
-// ==========================================
-// 4. LOCAL STORAGE
-// ==========================================
 
 const STORAGE_KEY = "zovqen_inquiries";
 
@@ -135,10 +119,6 @@ function saveInquiries() {
 }
 
 
-// ==========================================
-// 5. DISPLAY INQUIRIES
-// ==========================================
-
 function displayInquiries() {
 
     if (!inquiryList) return;
@@ -160,29 +140,23 @@ function displayInquiries() {
         const card = document.createElement("div");
         card.className = "inquiry-card";
 
-        // Customer Name
         const heading = document.createElement("h3");
         heading.textContent = inquiry.name;
 
-        // Email
         const email = document.createElement("p");
         email.textContent = "Email: " + inquiry.email;
 
-        // Service
         const service = document.createElement("p");
         service.textContent = "Service: " + inquiry.service;
 
-        // Message
         const message = document.createElement("p");
         message.textContent = "Message: " + inquiry.message;
 
-        // Date
         const date = document.createElement("p");
         date.className = "inquiry-date";
         date.textContent =
             "Date: " + new Date(inquiry.createdAt).toLocaleString();
 
-        // Status
         const statusLabel = document.createElement("label");
         statusLabel.textContent = "Status: ";
 
@@ -210,7 +184,6 @@ function displayInquiries() {
 
         statusLabel.appendChild(statusSelect);
 
-        // Delete Button
         const deleteButton = document.createElement("button");
 
         deleteButton.type = "button";
@@ -219,7 +192,6 @@ function displayInquiries() {
         deleteButton.dataset.action = "delete";
         deleteButton.dataset.id = inquiry.id;
 
-        // Add elements to card
         card.append(
             heading,
             email,
@@ -234,10 +206,6 @@ function displayInquiries() {
     });
 }
 
-
-// ==========================================
-// 6. UPDATE STATUS AND DELETE INQUIRIES
-// ==========================================
 
 if (inquiryList) {
 
@@ -300,10 +268,6 @@ if (inquiryList) {
 }
 
 
-// ==========================================
-// 7. FORM VALIDATION AND SUBMISSION
-// ==========================================
-
 if (
     contactForm &&
     formError &&
@@ -351,7 +315,6 @@ if (
             return;
         }
 
-        // Create new inquiry
         const newInquiry = {
             id: window.crypto && crypto.randomUUID
                 ? crypto.randomUUID()
@@ -365,7 +328,6 @@ if (
             createdAt: new Date().toISOString()
         };
 
-        // Save inquiry
         inquiries.push(newInquiry);
 
         if (!saveInquiries()) {
@@ -378,10 +340,8 @@ if (
             return;
         }
 
-        // Display updated inquiries
         displayInquiries();
 
-        // Show confirmation
         formError.hidden = true;
         successMessage.hidden = false;
 
@@ -392,7 +352,6 @@ if (
             block: "center"
         });
 
-        // Hide confirmation after 5 seconds
         successTimeout = window.setTimeout(function () {
             successMessage.hidden = true;
         }, 5000);
@@ -407,10 +366,6 @@ if (
     });
 }
 
-
-// ==========================================
-// 8. SERVICE REQUEST BUTTONS
-// ==========================================
 
 document.querySelectorAll(".service-btn").forEach(function (button) {
 
@@ -428,9 +383,5 @@ document.querySelectorAll(".service-btn").forEach(function (button) {
     });
 });
 
-
-// ==========================================
-// 9. LOAD SAVED INQUIRIES ON PAGE OPEN
-// ==========================================
 
 displayInquiries();
