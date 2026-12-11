@@ -37,7 +37,11 @@ Zovqen/
 ├── README.md
 └── screenshots/
     ├── desktop.png
-    └── mobile.png
+    ├── mobile.png
+    ├── week-1.png
+    ├── week-2.png
+    ├── week-3.png
+    └── week-4.png
 
 ## Week 1 – Initial Website
 
@@ -48,6 +52,8 @@ Zovqen/
 - Organized the project into separate HTML, CSS, and JavaScript files.
 - Added responsive styling and an interactive mobile navigation menu.
 
+![Week 1 screenshot showing the homepage and navigation](screenshots/week-1.png)
+
 ## Week 2 – Responsive Website Improvements
 
 **Objective:** Improve usability and presentation on desktop and mobile.
@@ -56,6 +62,8 @@ Zovqen/
 - Added a customer inquiry form with required-field and email validation.
 - Added three sample testimonials.
 - Refined responsive layouts and checked the site at desktop, tablet, and mobile sizes.
+
+![Week 2 screenshot showing testimonials and the inquiry form](screenshots/week-2.png)
 
 ## Week 3 – Service Details and Inquiry Flow
 
@@ -66,6 +74,8 @@ Zovqen/
 - Added service selection, JavaScript form validation, and an on-page submission confirmation.
 - Kept the form and service layout usable on desktop and mobile.
 
+![Week 3 screenshot showing the detailed service cards](screenshots/week-3.png)
+
 ## Week 4 – Inquiry Management
 
 **Objective:** Let visitors submit inquiries and manage sample submissions in the browser.
@@ -75,15 +85,11 @@ Zovqen/
 - Added Pending/Completed status controls and a delete option for each inquiry.
 - Kept the management section responsive. No server or email integration is used.
 
+![Week 4 screenshot showing a sample managed inquiry](screenshots/week-4.png)
+
 ## Screenshots
 
-Screenshots are included in the [`screenshots/`](screenshots/) folder.
-
-### Desktop View
-![Desktop Screenshot](screenshots/desktop.png)
-
-### Mobile View
-![Mobile Screenshot](screenshots/mobile.png)
+Week-specific screenshots are shown under each project week above. Additional [desktop](screenshots/desktop.png) and [mobile](screenshots/mobile.png) overview screenshots are in the [`screenshots/`](screenshots/) folder.
 
 ## GitHub Repository
 
