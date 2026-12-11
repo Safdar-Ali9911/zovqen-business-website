@@ -10,6 +10,7 @@ A responsive business website built using HTML, CSS, and JavaScript for a fictio
 - Six detailed services, each with a request-information button
 - About section
 - Inquiry form with service selection, JavaScript validation, and an on-page confirmation
+- Browser-only inquiry management with local storage, Pending/Completed status, and delete controls
 - Testimonials section with three sample reviews
 - Responsive layout for desktop, tablet, and mobile
 - Modern dark-themed UI
@@ -21,7 +22,11 @@ A responsive business website built using HTML, CSS, and JavaScript for a fictio
 - JavaScript
 - Font Awesome
 
-The inquiry form currently validates and confirms submissions in the browser; it does not send inquiries to a server or email inbox.
+## Inquiry Management
+
+Visitors can submit their name, email address, selected service, and message. JavaScript validates the required fields and displays an on-page confirmation after a successful submission.
+
+Submitted inquiries are saved in the current browser's local storage and shown in the Inquiry Management section. Each inquiry can be marked Pending or Completed, or deleted. This is a front-end demonstration: inquiries are not sent to a server or email inbox, and local browser data is not shared across devices.
 
 ## Project Structure
 
@@ -48,7 +53,16 @@ Created the initial responsive business website, including Home, About, Services
 - Tested website on desktop, tablet, and mobile screen sizes
 - Fixed layout and styling issues
 
+## Week 3 Improvements
+
+- Added a separate Inquiry Management section
+- Saved inquiries in browser local storage
+- Added Pending/Completed status controls and delete actions
+- Added responsive styling and navigation links for inquiry management
+
 ## Screenshots
+
+The project screenshots are included in the [`screenshots/`](screenshots/) folder.
 
 ### Desktop View
 ![Desktop Screenshot](screenshots/desktop.png)
