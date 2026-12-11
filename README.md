@@ -53,7 +53,7 @@ Created the initial responsive business website, including Home, About, Services
 - Tested website on desktop, tablet, and mobile screen sizes
 - Fixed layout and styling issues
 
-## Week 3 Improvements
+## Week 4 Results
 
 - Added a separate Inquiry Management section
 - Saved inquiries in browser local storage
