@@ -43,7 +43,9 @@ Zovqen/
     ├── week-1.png
     ├── week-2.png
     ├── week-3.png
-    └── week-4.png
+    ├── week-4.png
+    ├── admin-dashboard.png
+    └── admin-dashboard-mobile.png
 
 ## Week 1 – Initial Website
 
@@ -93,6 +95,25 @@ Zovqen/
 ![Week 4 screenshot showing a sample managed inquiry](screenshots/week-4.png)
 
 Additional responsive screenshots of the completed admin dashboard are available in [`screenshots/admin-dashboard.png`](screenshots/admin-dashboard.png) and [`screenshots/admin-dashboard-mobile.png`](screenshots/admin-dashboard-mobile.png).
+
+## Week 5 – Admin Dashboard for Inquiry Management
+
+**Objective:** Create a front-end admin dashboard for reviewing and managing customer inquiries.
+
+- Added summary cards showing the total, pending, and completed inquiry counts.
+- Replaced the card-only inquiry view with an organized, responsive dashboard table.
+- Added search across customer names, email addresses, services, and inquiry messages.
+- Added filters for All, Pending, and Completed inquiries.
+- Added status dropdowns so each inquiry can be marked as Pending or Completed.
+- Added a delete option for removing individual inquiries.
+- Added sample customer inquiries to demonstrate the dashboard for a new visitor.
+- Saved the initial sample data, status updates, new submissions, and deleted inquiries in browser local storage.
+- Updated the dashboard styling for desktop and mobile layouts and preserved existing website features.
+- Verified the table, counters, search, filters, status updates, and responsive screenshots in the browser.
+
+![Week 5 admin dashboard screenshot](screenshots/admin-dashboard.png)
+
+![Week 5 mobile admin dashboard screenshot](screenshots/admin-dashboard-mobile.png)
 
 ## Screenshots
 
