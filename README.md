@@ -44,6 +44,8 @@ Zovqen/
     ├── week-2.png
     ├── week-3.png
     ├── week-4.png
+    ├── week-5.png
+    ├── week-5-mobile.png
     ├── admin-dashboard.png
     └── admin-dashboard-mobile.png
 
@@ -92,7 +94,7 @@ Zovqen/
 - Added sample inquiries for initial dashboard demonstration and kept all changes in local storage.
 - Kept the dashboard responsive on desktop and mobile. No server or email integration is used.
 
-![Week 4 screenshot showing a sample managed inquiry](screenshots/week-4.png)
+![Week 4 screenshot showing the inquiry management dashboard](screenshots/week-4.png)
 
 Additional responsive screenshots of the completed admin dashboard are available in [`screenshots/admin-dashboard.png`](screenshots/admin-dashboard.png) and [`screenshots/admin-dashboard-mobile.png`](screenshots/admin-dashboard-mobile.png).
 
@@ -111,9 +113,9 @@ Additional responsive screenshots of the completed admin dashboard are available
 - Updated the dashboard styling for desktop and mobile layouts and preserved existing website features.
 - Verified the table, counters, search, filters, status updates, and responsive screenshots in the browser.
 
-![Week 5 admin dashboard screenshot](screenshots/admin-dashboard.png)
+![Week 5 admin dashboard screenshot](screenshots/week-5.png)
 
-![Week 5 mobile admin dashboard screenshot](screenshots/admin-dashboard-mobile.png)
+![Week 5 mobile admin dashboard screenshot](screenshots/week-5-mobile.png)
 
 ## Screenshots
 
