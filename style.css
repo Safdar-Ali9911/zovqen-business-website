@@ -502,23 +502,40 @@ header {
 
     .dashboard-stats {
         grid-template-columns: 1fr;
+        width: 100%;
+        margin-top: 28px;
+    }
+
+    .stat-card {
+        width: 100%;
+        min-height: 92px;
+        padding: 16px;
+        gap: 14px;
     }
 
     .dashboard-toolbar {
         align-items: stretch;
         flex-direction: column;
+        width: 100%;
     }
 
     .search-box {
         width: 100%;
+        max-width: 100%;
     }
 
     .status-filters {
         width: 100%;
+        max-width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .filter-btn {
-        flex: 1;
+        width: 100%;
+        min-width: 0;
+        padding: 8px 6px;
+        font-size: 13px;
     }
 
     .inquiry-table {
@@ -531,18 +548,20 @@ header {
 
     .inquiry-table tbody tr {
         display: grid;
-        grid-template-columns: 1fr auto;
-        padding: 10px 0;
+        grid-template-columns: minmax(0, 1fr) 112px;
+        gap: 12px;
+        padding: 14px;
     }
 
     .inquiry-table td {
         border-bottom: none;
-        padding: 10px 14px;
+        padding: 8px 0;
     }
 
     .inquiry-table td:nth-child(1),
     .inquiry-table td:nth-child(2) {
         grid-column: 1 / -1;
+        min-width: 0;
     }
 
     .inquiry-table td:nth-child(3),
@@ -553,6 +572,30 @@ header {
     .inquiry-table td:nth-child(5),
     .inquiry-table td:nth-child(6) {
         border-top: 1px solid #1e293b;
+        padding-top: 12px;
+    }
+
+    .inquiry-table td:nth-child(5) {
+        grid-column: 1;
+        min-width: 0;
+    }
+
+    .inquiry-table td:nth-child(6) {
+        grid-column: 2;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+    }
+
+    .inquiry-status {
+        width: 112px;
+        min-width: 112px;
+        max-width: 112px;
+    }
+
+    .table-delete-btn {
+        width: 112px;
+        text-align: center;
     }
 
 }
@@ -604,6 +647,7 @@ header {
         display: block;
         margin-top: 4px;
         font-size: 24px;
+        line-height: 1.25;
         overflow-wrap: anywhere;
     }
 
@@ -944,6 +988,49 @@ header {
 .table-delete-btn:hover {
     background: #b91c1c;
     color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr);
+        width: 100%;
+        min-height: 92px;
+    }
+
+    .inquiry-table-wrapper {
+        overflow-x: hidden;
+    }
+
+    .inquiry-table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .inquiry-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .inquiry-table tbody tr {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr) 112px;
+    }
+
+    .status-filters {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .filter-btn {
+        font-size: 12px;
+        padding-left: 4px;
+        padding-right: 4px;
+    }
 }
 
 .empty-message {
