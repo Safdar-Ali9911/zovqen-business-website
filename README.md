@@ -10,7 +10,9 @@ A responsive business website built using HTML, CSS, and JavaScript for a fictio
 - Six detailed services, each with a request-information button
 - About section
 - Inquiry form with service selection, JavaScript validation, and an on-page confirmation
-- Browser-only inquiry management with local storage, Pending/Completed status, and delete controls
+- Admin dashboard with total, pending, and completed inquiry counters
+- Searchable and status-filtered inquiry table
+- Browser-only inquiry management with local storage, Pending/Completed status updates, and delete controls
 - Testimonials section with three sample reviews
 - Responsive layout for desktop, tablet, and mobile
 - Modern dark-themed UI
@@ -78,14 +80,19 @@ Zovqen/
 
 ## Week 4 – Inquiry Management
 
-**Objective:** Let visitors submit inquiries and manage sample submissions in the browser.
+**Objective:** Let visitors submit inquiries and manage sample submissions through an admin dashboard.
 
 - Collected customer name, email, selected service, and message, validating every required field.
-- Saved submissions in browser local storage and displayed them in a separate management section.
+- Saved submissions in browser local storage and displayed them in an organized management table.
+- Added total, pending, and completed inquiry counters.
+- Added status filters and search across customer details, service, and message text.
 - Added Pending/Completed status controls and a delete option for each inquiry.
-- Kept the management section responsive. No server or email integration is used.
+- Added sample inquiries for initial dashboard demonstration and kept all changes in local storage.
+- Kept the dashboard responsive on desktop and mobile. No server or email integration is used.
 
 ![Week 4 screenshot showing a sample managed inquiry](screenshots/week-4.png)
+
+Additional responsive screenshots of the completed admin dashboard are available in [`screenshots/admin-dashboard.png`](screenshots/admin-dashboard.png) and [`screenshots/admin-dashboard-mobile.png`](screenshots/admin-dashboard-mobile.png).
 
 ## Screenshots
 

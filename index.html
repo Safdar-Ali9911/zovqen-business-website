@@ -237,8 +237,47 @@
         <p>Manage customer inquiries received by ZOVQEN. Inquiries are stored only in this browser.</p>
         <p id="storage-error" class="form-error" role="alert" hidden></p>
 
-        <div id="inquiry-list" class="inquiry-list">
-            <!-- Inquiries will appear here using JavaScript -->
+        <div class="dashboard-stats" aria-label="Inquiry summary">
+            <article class="stat-card">
+                <div class="stat-icon total-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                    <span class="stat-label">Total Inquiries</span>
+                    <strong id="total-count" class="stat-value">0</strong>
+                </div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon pending-icon"><i class="fa-solid fa-clock"></i></div>
+                <div>
+                    <span class="stat-label">Pending</span>
+                    <strong id="pending-count" class="stat-value">0</strong>
+                </div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon completed-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <div>
+                    <span class="stat-label">Completed</span>
+                    <strong id="completed-count" class="stat-value">0</strong>
+                </div>
+            </article>
+        </div>
+
+        <div class="dashboard-toolbar">
+            <label class="search-box" for="inquiry-search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" id="inquiry-search"
+                       placeholder="Search name, email, service or message..."
+                       autocomplete="off">
+            </label>
+
+            <div class="status-filters" aria-label="Filter inquiries by status">
+                <button type="button" class="filter-btn active" data-filter="All">All</button>
+                <button type="button" class="filter-btn" data-filter="Pending">Pending</button>
+                <button type="button" class="filter-btn" data-filter="Completed">Completed</button>
+            </div>
+        </div>
+
+        <div id="inquiry-list" class="inquiry-table-wrapper">
+            <!-- Inquiry table will appear here using JavaScript -->
         </div>
 
     </div>

@@ -62,17 +62,56 @@ const messageInput = document.getElementById("message");
 
 const inquiryList = document.getElementById("inquiry-list");
 const storageError = document.getElementById("storage-error");
+const inquirySearch = document.getElementById("inquiry-search");
+const totalCount = document.getElementById("total-count");
+const pendingCount = document.getElementById("pending-count");
+const completedCount = document.getElementById("completed-count");
+const filterButtons = document.querySelectorAll(".filter-btn");
 
 let successTimeout;
+let activeStatusFilter = "All";
+let searchTerm = "";
 
 
 const STORAGE_KEY = "zovqen_inquiries";
 
 function getInquiries() {
     try {
-        const savedInquiries = JSON.parse(
-            localStorage.getItem(STORAGE_KEY) || "[]"
-        );
+        const savedValue = localStorage.getItem(STORAGE_KEY);
+
+        if (savedValue === null) {
+            return [
+                {
+                    id: "sample-1",
+                    name: "Ali Khan",
+                    email: "ali@example.com",
+                    service: "Web Development",
+                    message: "I need a modern website for my retail business.",
+                    status: "Pending",
+                    createdAt: "2026-12-18T10:30:00.000Z"
+                },
+                {
+                    id: "sample-2",
+                    name: "Sara Ahmed",
+                    email: "sara@example.com",
+                    service: "UI/UX Design",
+                    message: "Looking for a professional interface design for a startup.",
+                    status: "Completed",
+                    createdAt: "2026-12-17T14:15:00.000Z"
+                },
+                {
+                    id: "sample-3",
+                    name: "Usman Malik",
+                    email: "usman@example.com",
+                    service: "E-Commerce Solutions",
+                    message: "Please help me build an online store for my shop.",
+                    status: "Pending",
+                    createdAt: "2026-12-16T09:45:00.000Z"
+                }
+            ];
+        }
+
+        const savedInquiries = JSON.parse(savedValue);
 
         if (!Array.isArray(savedInquiries)) {
             throw new Error("Saved inquiries are not a list.");
@@ -101,6 +140,10 @@ function getInquiries() {
 
 let inquiries = getInquiries();
 
+if (localStorage.getItem(STORAGE_KEY) === null) {
+    saveInquiries();
+}
+
 function saveInquiries() {
     try {
         localStorage.setItem(
@@ -125,41 +168,98 @@ function displayInquiries() {
 
     inquiryList.replaceChildren();
 
-    if (inquiries.length === 0) {
+    if (totalCount) totalCount.textContent = String(inquiries.length);
+    if (pendingCount) {
+        pendingCount.textContent = String(
+            inquiries.filter(function (inquiry) {
+                return inquiry.status === "Pending";
+            }).length
+        );
+    }
+    if (completedCount) {
+        completedCount.textContent = String(
+            inquiries.filter(function (inquiry) {
+                return inquiry.status === "Completed";
+            }).length
+        );
+    }
+
+    const normalizedSearch = searchTerm.trim().toLowerCase();
+    const filteredInquiries = inquiries.filter(function (inquiry) {
+        const matchesStatus =
+            activeStatusFilter === "All" ||
+            inquiry.status === activeStatusFilter;
+
+        const searchableText = [
+            inquiry.name,
+            inquiry.email,
+            inquiry.service,
+            inquiry.message
+        ].join(" ").toLowerCase();
+
+        return matchesStatus &&
+            (!normalizedSearch ||
+                searchableText.includes(normalizedSearch));
+    });
+
+    if (filteredInquiries.length === 0) {
         const emptyMessage = document.createElement("p");
 
         emptyMessage.className = "empty-message";
-        emptyMessage.textContent = "No inquiries received yet.";
+        emptyMessage.textContent =
+            inquiries.length === 0
+                ? "No inquiries received yet."
+                : "No inquiries match your search or filter.";
 
         inquiryList.appendChild(emptyMessage);
         return;
     }
 
-    inquiries.forEach(function (inquiry) {
+    const table = document.createElement("table");
+    table.className = "inquiry-table";
 
-        const card = document.createElement("div");
-        card.className = "inquiry-card";
+    const thead = document.createElement("thead");
+    const headerRow = document.createElement("tr");
 
-        const heading = document.createElement("h3");
-        heading.textContent = inquiry.name;
+    ["Customer", "Service", "Message", "Date", "Status", "Action"].forEach(function (headingText) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = headingText;
+        headerRow.appendChild(th);
+    });
 
-        const email = document.createElement("p");
-        email.textContent = "Email: " + inquiry.email;
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
 
-        const service = document.createElement("p");
-        service.textContent = "Service: " + inquiry.service;
+    const tbody = document.createElement("tbody");
 
-        const message = document.createElement("p");
-        message.textContent = "Message: " + inquiry.message;
+    filteredInquiries.forEach(function (inquiry) {
+        const row = document.createElement("tr");
 
-        const date = document.createElement("p");
-        date.className = "inquiry-date";
-        date.textContent =
-            "Date: " + new Date(inquiry.createdAt).toLocaleString();
+        const customerCell = document.createElement("td");
+        const customerName = document.createElement("strong");
+        customerName.className = "customer-name";
+        customerName.textContent = inquiry.name;
+        const customerEmail = document.createElement("span");
+        customerEmail.className = "customer-email";
+        customerEmail.textContent = inquiry.email;
+        customerCell.append(customerName, customerEmail);
 
-        const statusLabel = document.createElement("label");
-        statusLabel.textContent = "Status: ";
+        const serviceCell = document.createElement("td");
+        serviceCell.textContent = inquiry.service;
 
+        const messageCell = document.createElement("td");
+        messageCell.className = "message-cell";
+        messageCell.textContent = inquiry.message;
+
+        const dateCell = document.createElement("td");
+        dateCell.className = "table-date";
+        dateCell.textContent = new Date(inquiry.createdAt).toLocaleDateString(
+            undefined,
+            { year: "numeric", month: "short", day: "numeric" }
+        );
+
+        const statusCell = document.createElement("td");
         const statusSelect = document.createElement("select");
         statusSelect.className = "inquiry-status";
         statusSelect.dataset.action = "status";
@@ -171,39 +271,44 @@ function displayInquiries() {
 
         ["Pending", "Completed"].forEach(function (status) {
             const option = document.createElement("option");
-
             option.value = status;
             option.textContent = status;
-
-            if (inquiry.status === status) {
-                option.selected = true;
-            }
-
+            option.selected = inquiry.status === status;
             statusSelect.appendChild(option);
         });
 
-        statusLabel.appendChild(statusSelect);
+        statusSelect.classList.toggle(
+            "completed-status",
+            inquiry.status === "Completed"
+        );
+        statusCell.appendChild(statusSelect);
 
+        const actionCell = document.createElement("td");
         const deleteButton = document.createElement("button");
-
         deleteButton.type = "button";
-        deleteButton.className = "btn delete-btn";
+        deleteButton.className = "table-delete-btn";
         deleteButton.textContent = "Delete";
         deleteButton.dataset.action = "delete";
         deleteButton.dataset.id = inquiry.id;
-
-        card.append(
-            heading,
-            email,
-            service,
-            message,
-            date,
-            statusLabel,
-            deleteButton
+        deleteButton.setAttribute(
+            "aria-label",
+            "Delete inquiry from " + inquiry.name
         );
+        actionCell.appendChild(deleteButton);
 
-        inquiryList.appendChild(card);
+        row.append(
+            customerCell,
+            serviceCell,
+            messageCell,
+            dateCell,
+            statusCell,
+            actionCell
+        );
+        tbody.appendChild(row);
     });
+
+    table.appendChild(tbody);
+    inquiryList.appendChild(table);
 }
 
 
@@ -266,6 +371,28 @@ if (inquiryList) {
         }
     });
 }
+
+if (inquirySearch) {
+    inquirySearch.addEventListener("input", function () {
+        searchTerm = inquirySearch.value;
+        displayInquiries();
+    });
+}
+
+filterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        activeStatusFilter = button.dataset.filter || "All";
+
+        filterButtons.forEach(function (filterButton) {
+            filterButton.classList.toggle(
+                "active",
+                filterButton === button
+            );
+        });
+
+        displayInquiries();
+    });
+});
 
 
 if (
