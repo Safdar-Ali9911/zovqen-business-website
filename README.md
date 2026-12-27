@@ -13,6 +13,9 @@ A responsive business website built using HTML, CSS, and JavaScript for a fictio
 - Admin dashboard with total, pending, and completed inquiry counters
 - Searchable and status-filtered inquiry table
 - Browser-only inquiry management with local storage, Pending/Completed status updates, and delete controls
+- Field-level validation for name, email, phone, service, and message with clear error feedback
+- Confirmation dialog before deleting an inquiry
+- Success confirmation after a valid inquiry submission
 - Testimonials section with three sample reviews
 - Responsive layout for desktop, tablet, and mobile
 - Modern dark-themed UI
@@ -116,6 +119,23 @@ Additional responsive screenshots of the completed admin dashboard are available
 ![Week 5 admin dashboard screenshot](screenshots/week-5.png)
 
 ![Week 5 mobile admin dashboard screenshot](screenshots/week-5-mobile.png)
+
+## Week 6 – Form Validation and User Experience
+
+**Objective:** Improve the reliability of the inquiry form and dashboard.
+
+- Added validation for full name, email address, phone number, service selection, and message.
+- Added clear field-level error messages and highlighted invalid inputs.
+- Prevented empty or incomplete inquiries from being submitted.
+- Added a valid phone-number check supporting international formatting and 7 to 15 digits.
+- Added a visible success message after an inquiry is saved successfully.
+- Added an accessible confirmation dialog before an inquiry is deleted.
+- Preserved inquiry data and status updates in browser local storage.
+- Reviewed layouts at desktop, tablet, and mobile screen sizes.
+
+![Week 6 desktop validation screenshot](screenshots/week-6.png)
+
+![Week 6 mobile validation screenshot](screenshots/week-6-mobile.png)
 
 ## Screenshots
 

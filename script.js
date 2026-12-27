@@ -58,6 +58,7 @@ const contactSection = document.getElementById("contact");
 
 const nameInput = document.getElementById("name");
 const emailInput = document.getElementById("email");
+const phoneInput = document.getElementById("phone");
 const messageInput = document.getElementById("message");
 
 const inquiryList = document.getElementById("inquiry-list");
@@ -67,10 +68,14 @@ const totalCount = document.getElementById("total-count");
 const pendingCount = document.getElementById("pending-count");
 const completedCount = document.getElementById("completed-count");
 const filterButtons = document.querySelectorAll(".filter-btn");
+const deleteDialog = document.getElementById("delete-dialog");
+const cancelDeleteButton = document.getElementById("cancel-delete");
+const confirmDeleteButton = document.getElementById("confirm-delete");
 
 let successTimeout;
 let activeStatusFilter = "All";
 let searchTerm = "";
+let pendingDeleteId = null;
 
 
 const STORAGE_KEY = "zovqen_inquiries";
@@ -85,6 +90,7 @@ function getInquiries() {
                     id: "sample-1",
                     name: "Ali Khan",
                     email: "ali@example.com",
+                    phone: "+92 300 1234567",
                     service: "Web Development",
                     message: "I need a modern website for my retail business.",
                     status: "Pending",
@@ -94,6 +100,7 @@ function getInquiries() {
                     id: "sample-2",
                     name: "Sara Ahmed",
                     email: "sara@example.com",
+                    phone: "+92 301 7654321",
                     service: "UI/UX Design",
                     message: "Looking for a professional interface design for a startup.",
                     status: "Completed",
@@ -103,6 +110,7 @@ function getInquiries() {
                     id: "sample-3",
                     name: "Usman Malik",
                     email: "usman@example.com",
+                    phone: "+92 333 4567890",
                     service: "E-Commerce Solutions",
                     message: "Please help me build an online store for my shop.",
                     status: "Pending",
@@ -122,6 +130,8 @@ function getInquiries() {
                 typeof inquiry.id === "string" &&
                 typeof inquiry.name === "string" &&
                 typeof inquiry.email === "string" &&
+                (typeof inquiry.phone === "undefined" ||
+                    typeof inquiry.phone === "string") &&
                 typeof inquiry.service === "string" &&
                 typeof inquiry.message === "string" &&
                 typeof inquiry.createdAt === "string" &&
@@ -193,6 +203,7 @@ function displayInquiries() {
         const searchableText = [
             inquiry.name,
             inquiry.email,
+            inquiry.phone || "",
             inquiry.service,
             inquiry.message
         ].join(" ").toLowerCase();
@@ -243,7 +254,10 @@ function displayInquiries() {
         const customerEmail = document.createElement("span");
         customerEmail.className = "customer-email";
         customerEmail.textContent = inquiry.email;
-        customerCell.append(customerName, customerEmail);
+        const customerPhone = document.createElement("span");
+        customerPhone.className = "customer-email";
+        customerPhone.textContent = inquiry.phone || "Phone not provided";
+        customerCell.append(customerName, customerEmail, customerPhone);
 
         const serviceCell = document.createElement("td");
         serviceCell.textContent = inquiry.service;
@@ -346,29 +360,56 @@ if (inquiryList) {
 
         if (target instanceof HTMLButtonElement &&
             target.dataset.action === "delete") {
-
-            const inquiryId = target.dataset.id;
-
-            const confirmed = confirm(
-                "Are you sure you want to delete this inquiry?"
-            );
-
-            if (!confirmed) return;
-
-            const previousInquiries = inquiries;
-
-            inquiries = inquiries.filter(function (item) {
-                return item.id !== inquiryId;
-            });
-
-            if (!saveInquiries()) {
-                inquiries = previousInquiries;
-                alert("Unable to delete this inquiry.");
-                return;
+            pendingDeleteId = target.dataset.id;
+            if (deleteDialog) {
+                deleteDialog.hidden = false;
+                if (cancelDeleteButton) cancelDeleteButton.focus();
             }
+        }
+    });
+}
 
+function closeDeleteDialog() {
+    pendingDeleteId = null;
+    if (deleteDialog) deleteDialog.hidden = true;
+}
+
+if (cancelDeleteButton) {
+    cancelDeleteButton.addEventListener("click", closeDeleteDialog);
+}
+
+if (deleteDialog) {
+    deleteDialog.addEventListener("click", function (event) {
+        if (event.target === deleteDialog) closeDeleteDialog();
+    });
+}
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && deleteDialog && !deleteDialog.hidden) {
+        closeDeleteDialog();
+    }
+});
+
+if (confirmDeleteButton) {
+    confirmDeleteButton.addEventListener("click", function () {
+        if (!pendingDeleteId) return;
+
+        const previousInquiries = inquiries;
+        inquiries = inquiries.filter(function (item) {
+            return item.id !== pendingDeleteId;
+        });
+
+        if (!saveInquiries()) {
+            inquiries = previousInquiries;
+            storageError.textContent =
+                "Unable to delete this inquiry. Please try again.";
+            storageError.hidden = false;
+        } else {
+            if (storageError) storageError.hidden = true;
             displayInquiries();
         }
+
+        closeDeleteDialog();
     });
 }
 
@@ -401,6 +442,7 @@ if (
     successMessage &&
     nameInput &&
     emailInput &&
+    phoneInput &&
     messageInput &&
     serviceSelect
 ) {
@@ -414,29 +456,77 @@ if (
 
         const name = nameInput.value.trim();
         const email = emailInput.value.trim();
+        const phone = phoneInput.value.trim();
         const message = messageInput.value.trim();
 
         emailInput.value = email;
+        phoneInput.value = phone;
+
+        const fields = [
+            { input: nameInput, errorId: "name-error" },
+            { input: emailInput, errorId: "email-error" },
+            { input: phoneInput, errorId: "phone-error" },
+            { input: serviceSelect, errorId: "service-error" },
+            { input: messageInput, errorId: "message-error" }
+        ];
+
+        fields.forEach(function (field) {
+            field.input.classList.remove("invalid");
+            field.input.setAttribute("aria-invalid", "false");
+            const errorElement = document.getElementById(field.errorId);
+            if (errorElement) errorElement.textContent = "";
+        });
 
         let invalidField = null;
-        let errorText = "";
+        const phoneDigits = phone.replace(/\D/g, "");
+        const phoneIsValid =
+            /^[+]?[\d\s().-]+$/.test(phone) &&
+            phoneDigits.length >= 7 &&
+            phoneDigits.length <= 15;
 
         if (!name) {
             invalidField = nameInput;
-            errorText = "Please enter your name.";
-        } else if (!email || !emailInput.checkValidity()) {
+            document.getElementById("name-error").textContent =
+                "Please enter your full name.";
+        } else if (name.length < 2) {
+            invalidField = nameInput;
+            document.getElementById("name-error").textContent =
+                "Name must contain at least 2 characters.";
+        } else if (!email) {
             invalidField = emailInput;
-            errorText = "Please enter a valid email address.";
+            document.getElementById("email-error").textContent =
+                "Please enter your email address.";
+        } else if (!emailInput.checkValidity()) {
+            invalidField = emailInput;
+            document.getElementById("email-error").textContent =
+                "Please enter a valid email address.";
+        } else if (!phone) {
+            invalidField = phoneInput;
+            document.getElementById("phone-error").textContent =
+                "Please enter your phone number.";
+        } else if (!phoneIsValid) {
+            invalidField = phoneInput;
+            document.getElementById("phone-error").textContent =
+                "Enter a valid phone number with 7 to 15 digits.";
         } else if (!serviceSelect.value) {
             invalidField = serviceSelect;
-            errorText = "Please select a service.";
+            document.getElementById("service-error").textContent =
+                "Please select a service.";
         } else if (!message) {
             invalidField = messageInput;
-            errorText = "Please enter a message.";
+            document.getElementById("message-error").textContent =
+                "Please enter a message.";
+        } else if (message.length < 10) {
+            invalidField = messageInput;
+            document.getElementById("message-error").textContent =
+                "Message must contain at least 10 characters.";
         }
 
         if (invalidField) {
-            formError.textContent = errorText;
+            invalidField.classList.add("invalid");
+            invalidField.setAttribute("aria-invalid", "true");
+            formError.textContent =
+                "Please correct the highlighted fields before submitting.";
             formError.hidden = false;
             invalidField.focus();
             return;
@@ -449,6 +539,7 @@ if (
 
             name: name,
             email: email,
+            phone: phone,
             service: serviceSelect.value,
             message: message,
             status: "Pending",
@@ -473,6 +564,14 @@ if (
         successMessage.hidden = false;
 
         contactForm.reset();
+        [nameInput, emailInput, phoneInput, serviceSelect, messageInput].forEach(function (input) {
+            input.classList.remove("invalid");
+            input.setAttribute("aria-invalid", "false");
+        });
+        ["name-error", "email-error", "phone-error", "service-error", "message-error"].forEach(function (id) {
+            const errorElement = document.getElementById(id);
+            if (errorElement) errorElement.textContent = "";
+        });
 
         successMessage.scrollIntoView({
             behavior: "smooth",
@@ -484,12 +583,24 @@ if (
         }, 5000);
     });
 
-    contactForm.addEventListener("input", function () {
+    contactForm.addEventListener("input", function (event) {
         formError.hidden = true;
+        if (event.target && event.target.id) {
+            event.target.classList.remove("invalid");
+            event.target.setAttribute("aria-invalid", "false");
+            const errorElement = document.getElementById(event.target.id + "-error");
+            if (errorElement) errorElement.textContent = "";
+        }
     });
 
-    contactForm.addEventListener("change", function () {
+    contactForm.addEventListener("change", function (event) {
         formError.hidden = true;
+        if (event.target && event.target.id) {
+            event.target.classList.remove("invalid");
+            event.target.setAttribute("aria-invalid", "false");
+            const errorElement = document.getElementById(event.target.id + "-error");
+            if (errorElement) errorElement.textContent = "";
+        }
     });
 }
 
